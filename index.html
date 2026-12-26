@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wtyczka — adapter i napięcie w podróży</title>
+  <meta name="description" content="Sprawdź, czy europlug i sprzęt na 230 V zadziałają w danym kraju. Działa offline, bez konta.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101618">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c78'/%3E%3Ccircle cx='13' cy='18' r='2' fill='white'/%3E%3Ccircle cx='19' cy='18' r='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#wynik">Przejdź do wyniku</a>
+  <main>
+    <header>
+      <p class="eyebrow">Podróż</p>
+      <h1>Wtyczka</h1>
+      <p class="lede">Czy cienki europlug wejdzie i czy suszarka przeżyje napięcie. Liczone w przeglądarce, bez wysyłania danych.</p>
+    </header>
+
+    <section aria-labelledby="etykieta-kraju">
+      <div class="field">
+        <label id="etykieta-kraju" for="kraj">Kraj</label>
+        <div class="combo">
+          <input id="kraj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="podpowiedzi" aria-describedby="podpowiedz-opisu" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Np. Chorwacja, Japonia, United Kingdom">
+          <ul id="podpowiedzi" role="listbox" hidden></ul>
+        </div>
+        <p id="podpowiedz-opisu" class="hint">Polska lub angielska nazwa. Strzałki wybierają podpowiedź, Enter zatwierdza.</p>
+      </div>
+      <div id="popularne" class="chips" aria-label="Popularne kierunki"></div>
+    </section>
+
+    <section aria-labelledby="ustawienia">
+      <h2 id="ustawienia" class="visually-hidden">Co podłączasz</h2>
+      <fieldset>
+        <legend>Co wieziesz</legend>
+        <label class="choice"><input type="radio" name="plug" value="euro" checked> <span>Europlug, cienka ładowarka (typ C)</span></label>
+        <label class="choice"><input type="radio" name="plug" value="ef"> <span>Uziemiona europejska, dziurka i blaszki (CEE 7/7)</span></label>
+        <label class="choice"><input type="radio" name="plug" value="uk"> <span>Brytyjska, prostokątne bolce (typ G)</span></label>
+        <label class="choice"><input type="radio" name="plug" value="us"> <span>Amerykańska, płaskie bolce (typ A lub B)</span></label>
+        <label class="choice"><input type="radio" name="plug" value="adapter"> <span>Mam już adapter uniwersalny</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Jaki sprzęt</legend>
+        <label class="choice"><input type="radio" name="device" value="wide" checked> <span>Ładowarka z napisem 100–240 V</span></label>
+        <label class="choice"><input type="radio" name="device" value="v230"> <span>Tylko około 230 V: suszarka, prostownica, czajnik</span></label>
+        <label class="choice"><input type="radio" name="device" value="v110"> <span>Tylko około 110 V</span></label>
+      </fieldset>
+    </section>
+
+    <section id="wynik" aria-live="polite" aria-labelledby="nazwa-kraju"></section>
+
+    <section aria-labelledby="zapisane-tytul">
+      <h2 id="zapisane-tytul">Zapisane</h2>
+      <div id="zapisane"></div>
+    </section>
+
+    <section aria-labelledby="katalog-tytul">
+      <h2 id="katalog-tytul">Wszystkie kraje</h2>
+      <div id="katalog"></div>
+    </section>
+
+    <section aria-labelledby="atlas-tytul">
+      <h2 id="atlas-tytul">Typy gniazd</h2>
+      <p class="hint">Schemat poglądowy, nie rysunek techniczny. Litera na adapterze ma się zgadzać z literą gniazda.</p>
+      <div id="atlas"></div>
+    </section>
+
+    <footer>
+      <p>Dane orientacyjne według powszechnie stosowanych standardów IEC i nominalnych napięć sieci. Hotel, biuro i stara instalacja potrafią się różnić. Przed podłączeniem czytaj tabliczkę: INPUT 100–240 V dotyczy zasilacza, nie każdego urządzenia z europodem. Aplikacja nie prosi o konto i nie wysyła wpisanego kraju.</p>
+    </footer>
+  </main>
+  <noscript>Włącz JavaScript, żeby sprawdzić adapter i napięcie. Dane i tak są w tej stronie, bez zewnętrznego API.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
